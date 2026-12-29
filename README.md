@@ -11,13 +11,9 @@ Static website for Root Spaces (blinds, curtains, flooring, uPVC and pleated mes
 
 ## Contact form
 
-The form is delivered to the company inbox by [Web3Forms](https://web3forms.com) (free plan). To switch it on:
+The form is delivered to rootspaces01@gmail.com by [Web3Forms](https://web3forms.com) (free plan). The access key is `FORM_KEY` in `js/site.js`; it is meant to be public.
 
-1. Enter rootspaces01@gmail.com at web3forms.com. An access key arrives in that inbox.
-2. Paste it into `FORM_KEY` at the top of `js/site.js` and publish.
-3. Send a test enquiry from the live site and check the inbox, including spam.
-
-Until then the Send button opens the visitor's email app. The WhatsApp button opens a chat with the message filled in. The shortlist is kept in the visitor's own browser.
+After moving to a new domain, update the Website URL of the form in the Web3Forms dashboard and send a test enquiry. If `FORM_KEY` is emptied, the Send button opens the visitor's email app. The WhatsApp button opens a chat with the message filled in. The shortlist is kept in the visitor's own browser.
 
 Vista product names and specifications were taken from vistafashions.com in December 2026. Product photos in `assets/photos` are Vista's, used as an authorised dealer.
 
