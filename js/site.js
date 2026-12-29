@@ -1,5 +1,8 @@
 // Shared by both pages: contact details, drawn product art, shortlist, menu.
 const PHONE = '919310146486', EMAIL = 'rootspaces01@gmail.com';
+// Contact form delivery. Get a free key at https://web3forms.com with the company email, and paste it here.
+// The key is meant to be public. While it is empty, the form opens the visitor's email app instead.
+const FORM_KEY = '';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const byId = id => PRODUCTS.find(p => p.id === id);

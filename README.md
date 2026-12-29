@@ -9,6 +9,14 @@ Static website for Root Spaces (blinds, curtains, flooring, uPVC and pleated mes
 | WhatsApp number and email used in messages | first lines of `js/site.js`; the visible ones are in the two HTML files |
 | Colours and layout | `css/style.css` |
 
-Enquiries open WhatsApp or the visitor's email app with the message filled in. Nothing is stored on a server. The shortlist is kept in the visitor's own browser.
+## Contact form
+
+The form is delivered to the company inbox by [Web3Forms](https://web3forms.com) (free plan). To switch it on:
+
+1. Enter rootspaces01@gmail.com at web3forms.com. An access key arrives in that inbox.
+2. Paste it into `FORM_KEY` at the top of `js/site.js` and publish.
+3. Send a test enquiry from the live site and check the inbox, including spam.
+
+Until then the Send button opens the visitor's email app. The WhatsApp button opens a chat with the message filled in. The shortlist is kept in the visitor's own browser.
 
 Vista product names and specifications were taken from vistafashions.com in December 2026. Product pictures are drawn in code (`js/site.js`) and swatch colours are approximate.

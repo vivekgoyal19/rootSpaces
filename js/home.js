@@ -17,11 +17,40 @@
   const draw = () => { const a = list.get(); $('#picked').hidden = !a.length; chips.innerHTML = a.map(id => `<li>${esc(title(byId(id)))}<button type="button" data-id="${id}" aria-label="Remove ${esc(title(byId(id)))}">×</button></li>`).join(''); };
   document.addEventListener('list', draw);
   chips.onclick = e => { const b = e.target.closest('button'); if (b) list.toggle(b.dataset.id); };
-  const text = () => {
-    const v = id => $('#' + id).value.trim(), a = list.get();
-    return ['Hello Root Spaces, I would like a quote.\n', `Name: ${v('name')}`, v('phone') && `Phone: ${v('phone')}`, v('area') && `Location: ${v('area')}`, `Interested in: ${v('need')}`, v('note') && `Details: ${v('note')}`, a.length && '\nShortlisted products:\n' + a.map(id => { const p = byId(id); return `- ${title(p)} (${p.t})`; }).join('\n')].filter(Boolean).join('\n');
+  const v = id => $('#' + id).value.trim();
+  const picked = () => list.get().map(id => { const p = byId(id); return `${title(p)} (${p.t})`; });
+  const text = () => ['Hello Root Spaces, I would like a quote.\n', `Name: ${v('name')}`, v('phone') && `Phone: ${v('phone')}`, v('email') && `Email: ${v('email')}`, v('area') && `Location: ${v('area')}`, `Interested in: ${v('need')}`, v('note') && `Details: ${v('note')}`,
+    picked().length && '\nShortlisted products:\n- ' + picked().join('\n- ')].filter(Boolean).join('\n');
+  const say = (t, id) => { $('#msg').textContent = t; if (id) $('#' + id).focus(); return false; };
+  const named = () => v('name') ? !say('') : say('Please add your name.', 'name');
+  const reachable = () => {
+    if (!v('phone') && !v('email')) return say('Please add a phone number or an email so we can reply.', 'phone');
+    if (v('phone') && v('phone').replace(/\D/g, '').length < 10) return say('That phone number looks too short.', 'phone');
+    if (!$('#email').checkValidity()) return say('Please check the email address.', 'email');
+    return true;
   };
-  const ok = () => { const good = $('#name').value.trim(); $('#msg').textContent = good ? '' : 'Please add your name so we know who to reply to.'; if (!good) $('#name').focus(); return good; };
-  f.onsubmit = e => { e.preventDefault(); if (ok()) location.href = waLink(text()); };
-  $('#mail').onclick = () => { if (ok()) location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quote request from ' + $('#name').value.trim())}&body=${encodeURIComponent(text())}`; };
+
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (!named() || !reachable()) return;
+    if ($('#trap').value) return; // filled in only by bots
+    if (!FORM_KEY) {
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry from ' + v('name'))}&body=${encodeURIComponent(text())}`;
+      return say(`Your email app should open with the message ready to send. If it does not, write to ${EMAIL} or use WhatsApp.`);
+    }
+    const b = $('#send'); b.disabled = true; b.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000), body: JSON.stringify({
+        access_key: FORM_KEY, subject: `Website enquiry: ${v('need')}, ${v('name')}`, from_name: 'Root Spaces website', ...(v('email') && { email: v('email') }),
+        Name: v('name'), Phone: v('phone') || '-', Location: v('area') || '-', 'Interested in': v('need'), Details: v('note') || '-', Shortlist: picked().join('; ') || '-' }) });
+      const d = await r.json();
+      if (!r.ok || !d.success) throw new Error(d.message || r.status);
+      f.reset(); list.set([]); f.hidden = true; $('#done').hidden = false; $('#done').focus();
+    } catch (err) {
+      console.warn('Enquiry not sent:', err.message);
+      say('Sorry, that did not go through. Please try again, or use the WhatsApp button; your details are still here.');
+    } finally { b.disabled = false; b.textContent = 'Send enquiry'; }
+  };
+  $('#again').onclick = () => { $('#done').hidden = true; f.hidden = false; $('#name').focus(); };
+  $('#wa').onclick = () => { if (named()) location.href = waLink(text()); };
 }
