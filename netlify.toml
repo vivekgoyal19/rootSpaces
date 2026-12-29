@@ -1,0 +1,22 @@
+# Netlify settings. There is no build step: the repository is the website.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# notes for maintainers, not part of the site
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 301
+  force = true
