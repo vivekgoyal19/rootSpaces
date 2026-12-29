@@ -1,6 +1,7 @@
 {
   // category pictures
-  document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = art(el.dataset.art === 'zebra' ? PRODUCTS.find(p => p.v === 'SDSR 06') : byId(el.dataset.art)); });
+  document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = pic(el.dataset.art === 'zebra' ? PRODUCTS.find(p => p.v === 'SDSR 06') : byId(el.dataset.art)); });
+  document.querySelectorAll('[data-thumb]').forEach(el => { el.innerHTML = pic(PRODUCTS.find(p => p.id === el.dataset.thumb || p.v === el.dataset.thumb)); });
   document.querySelectorAll('[data-n]').forEach(el => { el.textContent = PRODUCTS.filter(p => p.c === 'Blinds' ? p.t === el.dataset.n : p.c === el.dataset.n).length; });
 
   // hero blind: real fabrics from the catalogue

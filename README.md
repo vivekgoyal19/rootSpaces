@@ -19,4 +19,8 @@ The form is delivered to the company inbox by [Web3Forms](https://web3forms.com)
 
 Until then the Send button opens the visitor's email app. The WhatsApp button opens a chat with the message filled in. The shortlist is kept in the visitor's own browser.
 
-Vista product names and specifications were taken from vistafashions.com in December 2026. Product pictures are drawn in code (`js/site.js`) and swatch colours are approximate.
+Vista product names and specifications were taken from vistafashions.com in December 2026. Product photos in `assets/photos` are Vista's, used as an authorised dealer.
+
+## Photos and the drawn backup
+
+Every product also has a picture drawn in code. It appears if a photo is missing or fails to load. To show drawings everywhere, set `USE_PHOTOS` to `false` in `js/site.js`. The version from before the photos is tagged `drawn-pictures` in git.

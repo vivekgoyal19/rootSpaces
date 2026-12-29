@@ -67,6 +67,8 @@ button{cursor:pointer}
 .tile .art>*{transition:transform .5s}.tile:hover .art>*{transform:scale(1.04)}
 .tile div:last-child{padding:18px 22px 22px}
 .tile h3{font-size:25px}.tile p{font-size:16px;color:#dedecd;margin-top:5px}
+.art img{width:100%;height:100%;object-fit:cover}
+.art img[data-p=b-roman]{object-position:right}
 .art svg,.art i{display:block;width:100%;height:100%}
 
 /* ranges */
@@ -74,8 +76,9 @@ button{cursor:pointer}
 .split p{margin:20px 0 28px;color:var(--muted)}
 .olive .split p,.olive .lead{color:#dedecd}
 .ranges{list-style:none;margin:0;padding:0}
-.ranges a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font:22px/1.3 var(--head)}
+.ranges a{display:grid;grid-template-columns:76px 1fr auto;gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font:22px/1.3 var(--head)}
 .ranges a:hover{color:var(--gold-ink)}
+.ranges .art{width:76px;height:54px;border-radius:4px;overflow:hidden}
 .ranges b{font:600 17px var(--body);color:var(--gold-ink)}
 .asks{display:grid;gap:22px;margin:0}
 .asks dt{font:23px/1.25 var(--head)}.asks dd{margin:4px 0 0;color:#dedecd}
@@ -133,7 +136,9 @@ footer .brand{color:#fff}footer p{flex:1 1 340px}
 dialog{border:0;border-radius:8px;padding:0;width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink)}
 dialog::backdrop{background:rgba(25,28,12,.65)}
 .dlg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.dlg .art{min-height:320px;height:100%}
+.look{display:flex;flex-direction:column;background:var(--stone)}.look .art{flex:1;min-height:320px;position:relative}.look .art>*{position:absolute;inset:0}
+.views{display:flex;gap:8px;padding:10px}.views button{flex:1;height:70px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:none}.views button[aria-pressed=true]{border-color:var(--gold-ink)}.views img{width:100%;height:100%;object-fit:cover}
+.shades{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 20px}.shades img{border-radius:4px}
 .dlg>div:last-child{padding:26px 28px 28px}
 .dlg h2{font-size:30px;padding-right:44px}.dlg p{margin-top:8px;color:var(--muted);font-size:16px}
 .dlg table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:16px}
@@ -154,7 +159,7 @@ dialog::backdrop{background:rgba(25,28,12,.65)}
 .steps li:not(:last-child)::after{top:52px;bottom:6px;left:22px;right:auto;width:1px;height:auto}}
 @media(max-width:560px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body{font-size:16px}.brand{font-size:17px;gap:9px}.brand img{width:38px;height:38px}.saved{padding:9px 11px}
 .tiles{gap:12px}.tile,.tile:nth-child(-n+2){grid-column:1/-1}.tile .art,.tile:nth-child(-n+2) .art{height:170px}
-form,.dlg{grid-template-columns:minmax(0,1fr)}.dlg .art{min-height:0;height:180px}
+form,.dlg{grid-template-columns:minmax(0,1fr)}.look .art{flex:none;min-height:0;height:230px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.card .art{height:140px}.card b{font-size:18px}
 .dots{gap:4px}.ctrl{gap:4px 14px}.pitch .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

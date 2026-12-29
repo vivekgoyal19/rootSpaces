@@ -71,6 +71,14 @@ function art(p) {
   return svg((A[p.a] || A.track)());
 }
 
+/* ---------- photos, with the drawings above as backup ---------- */
+const USE_PHOTOS = true; // set to false to show the drawn pictures everywhere
+const photos = p => !USE_PHOTOS ? [] : p.src ? [p.src] : Array.from({ length: p.ph || 0 }, (_, i) => `assets/photos/${p.id}-${i + 1}.webp`);
+const shades = p => !USE_PHOTOS ? [] : Array.from({ length: p.sw || 0 }, (_, i) => `assets/photos/${p.id}-s${i + 1}.webp`);
+const pic = (p, i = 0, alt = '') => photos(p)[i] ? `<img src="${photos(p)[i]}" alt="${esc(alt)}" data-p="${p.id}" loading="lazy" decoding="async">` : art(p);
+// a photo that fails to load is replaced by its drawing
+document.addEventListener('error', e => { const el = e.target; if (el.tagName === 'IMG' && el.dataset.p) el.outerHTML = art(byId(el.dataset.p)); }, true);
+
 /* ---------- header ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   const b = $('.burger'), n = $('.top nav');

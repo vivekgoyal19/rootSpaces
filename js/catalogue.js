@@ -21,7 +21,7 @@
     document.querySelectorAll('.bl').forEach(e => e.hidden = !bl);
     $('.cats').innerHTML = cats.map(c => `<button type="button" aria-pressed="${c === st.c}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
     $('#n').textContent = a.length === 1 ? '1 product' : `${a.length} products`;
-    grid.innerHTML = a.slice(0, st.n).map(p => `<button type="button" class="card" data-id="${p.id}"><div class="art">${art(p)}</div><b>${esc(p.v || p.s)}</b><span>${esc(p.v ? p.s + ', ' + p.t.toLowerCase() : p.t)}</span></button>`).join('');
+    grid.innerHTML = a.slice(0, st.n).map(p => `<button type="button" class="card" data-id="${p.id}"><div class="art">${pic(p)}</div><b>${esc(p.v || p.s)}</b><span>${esc(p.v ? p.s + ', ' + p.t.toLowerCase() : p.t)}</span></button>`).join('');
     $('.more').hidden = a.length <= st.n; $('.empty').hidden = a.length > 0;
     $('#reset').hidden = !(q.value || type.value || light.value || fam.value || st.c !== 'All');
   };
@@ -33,14 +33,17 @@
   $('.more button').onclick = () => { const i = st.n; st.n += PAGE; draw(); grid.children[i]?.focus({ preventScroll: true }); };
 
   const open = id => {
-    const p = byId(id), on = list.get().includes(id);
+    const p = byId(id), ph = photos(p), sw = shades(p), on = list.get().includes(id);
     const rows = { ...(p.l && { 'Light control': p.l }), ...p.sp };
-    dlg.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="dlg"><div class="art">${art(p)}</div><div><h2 id="dt">${esc(title(p))}</h2><p>${p.own ? 'Made to order by Root Spaces' : 'Vista ' + esc(p.t.toLowerCase())}</p>${p.d ? `<p>${esc(p.d)}</p>` : ''}
+    dlg.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="dlg"><div class="look"><div class="art">${pic(p, 0, title(p))}</div>${ph.length > 1 ? `<div class="views">${ph.map((u, i) => `<button type="button" aria-label="Photo ${i + 1}" aria-pressed="${!i}"><img src="${u}" alt=""></button>`).join('')}</div>` : ''}</div><div><h2 id="dt">${esc(title(p))}</h2><p>${p.own ? 'Made to order by Root Spaces' : 'Vista ' + esc(p.t.toLowerCase())}</p>${p.d ? `<p>${esc(p.d)}</p>` : ''}
       ${Object.keys(rows).length ? `<table>${Object.entries(rows).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>` : '<br>'}
+      ${sw.length ? `<p><strong>Shades</strong></p><div class="shades">${sw.map((u, i) => `<img src="${u}" alt="Shade ${i + 1}" width="52" height="52">`).join('')}</div>` : ''}
       <div class="row"><a class="btn dark" target="_blank" rel="noopener" href="${waLink(`Hello Root Spaces, I would like a price for: ${title(p)} (${p.t}).`)}">Ask for a price</a><button class="btn line" type="button" id="save">${on ? 'Remove from shortlist' : 'Add to shortlist'}</button></div>
-      <p class="note">Drawn sample; colour is a guide only. Ask to see the real one before you order.</p></div></div>`;
+      <p class="note">${ph.length ? 'Photos are' : 'The picture is'} a guide; colours vary by screen. Ask to see a sample before you order.</p></div></div>`;
     $('.x', dlg).onclick = () => dlg.close();
     $('#save').onclick = e => { list.toggle(id); e.target.textContent = list.get().includes(id) ? 'Remove from shortlist' : 'Add to shortlist'; };
+    const views = [...dlg.querySelectorAll('.views button')];
+    views.forEach((b, i) => b.onclick = () => { $('.look .art', dlg).innerHTML = pic(p, i, `${title(p)}, photo ${i + 1}`); views.forEach(x => x.setAttribute('aria-pressed', x === b)); });
     dlg.showModal();
   };
   grid.onclick = e => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); };
